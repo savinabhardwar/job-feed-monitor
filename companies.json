@@ -1,0 +1,437 @@
+[
+{
+"name": "agoda",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/agoda/jobs"
+},
+{
+"name": "airbnb",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs"
+},
+{
+"name": "airtable",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/airtable/jobs"
+},
+{
+"name": "amplitude",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/amplitude"
+},
+{
+"name": "andela",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/andela"
+},
+{
+"name": "anthropic",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs"
+},
+{
+"name": "apollo",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/apollo"
+},
+{
+"name": "asana",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/asana/jobs"
+},
+{
+"name": "bandwidth",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/bandwidth/jobs"
+},
+{
+"name": "bolna",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/bolna"
+},
+{
+"name": "bounce",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/bounce"
+},
+{
+"name": "braze",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/braze/jobs"
+},
+{
+"name": "brex",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/brex/jobs"
+},
+{
+"name": "cohere",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/cohere"
+},
+{
+"name": "composio",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/composio"
+},
+{
+"name": "coupang",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/coupang/jobs"
+},
+{
+"name": "cred",
+"ats": "lever",
+"endpoint": "https://api.lever.co/v0/postings/cred?mode=json"
+},
+{
+"name": "databricks",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs"
+},
+{
+"name": "datadog",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs"
+},
+{
+"name": "dialpad",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/dialpad/jobs"
+},
+{
+"name": "discord",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/discord/jobs"
+},
+{
+"name": "druva",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/druva/jobs"
+},
+{
+"name": "elastic",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/elastic/jobs"
+},
+{
+"name": "ema",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/ema"
+},
+{
+"name": "epicgames",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/epicgames/jobs"
+},
+{
+"name": "figma",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/figma/jobs"
+},
+{
+"name": "five9",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/five9/jobs"
+},
+{
+"name": "gitlab",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs"
+},
+{
+"name": "glance",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/glance/jobs"
+},
+{
+"name": "groww",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/groww/jobs"
+},
+{
+"name": "gushwork",
+"ats": "lever",
+"endpoint": "https://api.lever.co/v0/postings/gushwork?mode=json"
+},
+{
+"name": "gusto",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/gusto/jobs"
+},
+{
+"name": "hackerrank",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/hackerrank/jobs"
+},
+{
+"name": "huggingface",
+"ats": "workable",
+"endpoint": "https://apply.workable.com/api/v1/widget/accounts/huggingface"
+},
+{
+"name": "inmobi",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/inmobi/jobs"
+},
+{
+"name": "instacart",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/instacart/jobs"
+},
+{
+"name": "intercom",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/intercom/jobs"
+},
+{
+"name": "iterable",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/iterable"
+},
+{
+"name": "jove",
+"ats": "workable",
+"endpoint": "https://apply.workable.com/api/v1/widget/accounts/jove"
+},
+{
+"name": "karya",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/karya/jobs"
+},
+{
+"name": "lattice",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/lattice/jobs"
+},
+{
+"name": "launchdarkly",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/launchdarkly/jobs"
+},
+{
+"name": "level-ai",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/level-ai"
+},
+{
+"name": "lyft",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/lyft/jobs"
+},
+{
+"name": "lyzr",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/lyzr"
+},
+{
+"name": "meesho",
+"ats": "lever",
+"endpoint": "https://api.lever.co/v0/postings/meesho?mode=json"
+},
+{
+"name": "miro",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/miro"
+},
+{
+"name": "mixpanel",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/mixpanel/jobs"
+},
+{
+"name": "mongodb",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/mongodb/jobs"
+},
+{
+"name": "netlify",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/netlify/jobs"
+},
+{
+"name": "nice",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/nice/jobs"
+},
+{
+"name": "notion",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/notion"
+},
+{
+"name": "observeai",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/observeai/jobs"
+},
+{
+"name": "okta",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/okta/jobs"
+},
+{
+"name": "openai",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/openai"
+},
+{
+"name": "outreach",
+"ats": "lever",
+"endpoint": "https://api.lever.co/v0/postings/outreach?mode=json"
+},
+{
+"name": "oyster",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/oyster"
+},
+{
+"name": "paytm",
+"ats": "lever",
+"endpoint": "https://api.lever.co/v0/postings/paytm?mode=json"
+},
+{
+"name": "perplexity",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/perplexity"
+},
+{
+"name": "plaid",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/plaid"
+},
+{
+"name": "posthog",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/posthog"
+},
+{
+"name": "ramp",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/ramp/jobs"
+},
+{
+"name": "remote",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/remote/jobs"
+},
+{
+"name": "roblox",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/roblox/jobs"
+},
+{
+"name": "salesloft",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/salesloft/jobs"
+},
+{
+"name": "sarvam",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/sarvam"
+},
+{
+"name": "scaleai",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/scaleai/jobs"
+},
+{
+"name": "scaler",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/scaler"
+},
+{
+"name": "sentry",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/sentry"
+},
+{
+"name": "sigmoid",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/sigmoid/jobs"
+},
+{
+"name": "slice",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/slice/jobs"
+},
+{
+"name": "snowflake",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/snowflake"
+},
+{
+"name": "spotify",
+"ats": "lever",
+"endpoint": "https://api.lever.co/v0/postings/spotify?mode=json"
+},
+{
+"name": "stripe",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs"
+},
+{
+"name": "supabase",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/supabase"
+},
+{
+"name": "thoughtworks",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/thoughtworks"
+},
+{
+"name": "toptal",
+"ats": "lever",
+"endpoint": "https://api.lever.co/v0/postings/toptal?mode=json"
+},
+{
+"name": "tripadvisor",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/tripadvisor/jobs"
+},
+{
+"name": "turing",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/turing/jobs"
+},
+{
+"name": "twilio",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/twilio/jobs"
+},
+{
+"name": "twitch",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/twitch/jobs"
+},
+{
+"name": "vercel",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/vercel/jobs"
+},
+{
+"name": "vonage",
+"ats": "greenhouse",
+"endpoint": "https://boards-api.greenhouse.io/v1/boards/vonage/jobs"
+},
+{
+"name": "webflow",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/webflow"
+},
+{
+"name": "writer",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/writer"
+},
+{
+"name": "zapier",
+"ats": "ashby",
+"endpoint": "https://api.ashbyhq.com/posting-api/job-board/zapier"
+},
+{
+"name": "zeta",
+"ats": "lever",
+"endpoint": "https://api.lever.co/v0/postings/zeta?mode=json"
+}
+]
