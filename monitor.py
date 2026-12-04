@@ -143,7 +143,7 @@ def main(dry):
             last = status if data is None else 404
         return c, None, None, last
 
-    found, ok_boards = [], []
+    found, ok_boards, run_ids = [], [], set()
     with ThreadPoolExecutor(12) as ex:
         for c, ats, data, status in ex.map(fetch, cos):
             b = st["boards"].setdefault(c["name"], {})
@@ -172,8 +172,9 @@ def main(dry):
                 if not title_ok(j["title"]) or not kind:
                     continue
                 cid = canon_id(c["name"], j["title"])
-                if cid in st["seen"]:
+                if cid in st["seen"] or cid in run_ids:
                     continue
+                run_ids.add(cid)
                 found.append((c, ats, j, kind, cid, by_url))
 
     fresh_cut = time.strftime("%Y-%m-%d", time.gmtime(now - 2 * 86400))

@@ -35,11 +35,13 @@ EXCLUDE = re.compile(
     r"\b(senior|sr\.?|staff|principal|director|vp|vice president|head of|lead(?! generation)|group product|"
     r"intern(ship)?|manager,? (sales|marketing)|sales|recruit\w*|talent|hr|hris|human resources|people (ops|operations|partner)|"
     r"payroll|benefits|finance|accounting|legal|"
-    r"security engineer|devops|data scientist|software engineer|developer|designer|engineering manager|"
+    r"security|devops|data scientist|(ai|ml|software|data|platform|backend|frontend|forward deployed|solutions?) engineer|"
+    r"developer|designer|engineering manager|public sector|pubsec|federal|government|clearance|tax|treasury|"
     # industries she is avoiding, when the role itself names them
     r"payments?|lending|loans?|credit|banking|fintech|insurance|travel|edtech|education|"
     # languages she does not list
-    r"german[- ]speaking|french[- ]speaking|japanese|korean|mandarin)\b", re.I)
+    r"german|french|spanish|italian|dutch|nordic|portuguese|japanese|korean|mandarin|cantonese|arabic|speaker)\b|"
+    r"^manager\b", re.I)
 
 # ---- Location filter: Bangalore, remote, or onsite in Europe / US / UK / Australia / New Zealand.
 LOC_BLR = re.compile(r"bengaluru|bangalore", re.I)
@@ -58,11 +60,18 @@ LOC_OTHER_IN = re.compile(r"india|mumbai|pune|hyderabad|delhi|gurgaon|gurugram|n
 SKIP_COMPANY = re.compile(r"\b(adp|adpcx|cc33|callcare)\b", re.I)
 
 
+LOC_NOT = re.compile(r"latam|latin america|canada|toronto|vancouver|brazil|mexico|argentina|colombia|chile|"
+                     r"singapore|japan|tokyo|korea|seoul|china|hong kong|taiwan|philippines|indonesia|vietnam|"
+                     r"malaysia|thailand|dubai|uae|saudi|israel|tel aviv|south africa|nigeria|kenya|egypt", re.I)
+
+
 def loc_kind(loc):
     """-> 'bangalore' | 'remote' | 'abroad' | 'india' (no city given) | None (not wanted)."""
     loc = loc or ""
     if LOC_BLR.search(loc):
         return "bangalore"
+    if LOC_NOT.search(loc) and not (LOC_ABROAD.search(loc) or re.search(r"\bindia\b", loc, re.I)):
+        return None  # only regions she is not targeting
     if LOC_REMOTE.search(loc):
         return "remote"
     if LOC_ABROAD.search(loc) and not LOC_OTHER_IN.search(loc):
@@ -103,7 +112,7 @@ def parse(ats, data):
     if ats == "greenhouse" and isinstance(data, dict):
         for j in data.get("jobs", []):
             out.append(dict(title=j.get("title", ""), location=(j.get("location") or {}).get("name", ""),
-                            url=j.get("absolute_url", ""), posted=(j.get("updated_at") or "")[:10]))
+                            url=j.get("absolute_url", ""), posted=(j.get("first_published") or j.get("updated_at") or "")[:10]))
     elif ats == "lever" and isinstance(data, list):
         for j in data:
             cat = j.get("categories") or {}
