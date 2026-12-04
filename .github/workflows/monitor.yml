@@ -1,24 +1,46 @@
 name: monitor
+# GitHub's own timer fires rarely for short intervals, so each run scans every 10 minutes for about
+# 50 minutes and then starts the next run itself. The hourly schedule restarts the chain if it ever breaks.
+# Pause: set "paused": true in state.json and the chain stops.
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 concurrency: monitor
 permissions:
   contents: write
+  issues: write
+  actions: write
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python monitor.py
+      - name: scan every 10 minutes
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}
-      - name: persist state
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALERT_ISSUES: ${{ vars.ALERT_ISSUES }}
+          ALERT_MIN: ${{ vars.ALERT_MIN }}
         run: |
           git config user.name monitor-bot; git config user.email bot@users.noreply.github.com
-          git add state.json; git diff --cached --quiet || (git commit -m "state" && git pull --rebase -q && git push)
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q || true
+            python monitor.py || echo "scan $i failed"
+            git add state.json
+            git diff --cached --quiet || (git commit -q -m "state" && git pull --rebase -q && git push -q) || echo "state push failed"
+            if [ "$i" -lt 5 ]; then sleep 570; fi
+          done
+      - name: start the next run
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f PAUSE ] || python -c "import json,sys; sys.exit(0 if json.load(open('state.json')).get('paused') else 1)"; then
+            echo "paused, not starting the next run"; exit 0
+          fi
+          gh workflow run monitor.yml --ref "${GITHUB_REF_NAME}"
