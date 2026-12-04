@@ -67,7 +67,12 @@ def score(j, desc, kind):
     if CS_HARD.search(desc): sc -= 8; notes.append("CS/eng degree mentioned")
     if CODE_HARD.search(desc): sc -= 20; notes.append("hands-on coding")
     if INDUSTRY_JD.search(desc): sc -= 15; notes.append("fintech/edtech/travel product")
-    if kind == "abroad" or (kind == "remote" and re.search(r"\b(us|usa|united states|uk|canada)\b", j["location"], re.I)):
+    remote_region = kind == "remote" and not re.search(r"india|anywhere|worldwide|global", j["location"], re.I) and \
+        re.search(r"\b(us|usa|united states|north america|uk|united kingdom|europe|emea|eu|germany|australia)\b|"
+                  r"-\s*(ca|tx|ny|wa)\b|chicago|seattle|houston|boston|san francisco", j["location"], re.I)
+    if remote_region:
+        sc -= 10; notes.append("remote but country-limited")
+    if kind == "abroad" or remote_region:
         if NO_SPONSOR.search(desc): sc -= 25; notes.append("no visa sponsorship")
         elif SPONSOR.search(desc): sc += 5; notes.append("mentions visa/relocation support")
     if not desc: notes.append("no JD text")
