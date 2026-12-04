@@ -21,7 +21,8 @@
 "first_seen": 1796385153
 },
 "anysphere": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "apollo": {
 "first_seen": 1796385153
@@ -54,7 +55,8 @@
 "first_seen": 1796385153
 },
 "browserstack": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "buffer": {
 "ats": "ashby",
@@ -73,7 +75,8 @@
 "first_seen": 1796385153
 },
 "clevertap": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "clickup": {
 "ats": "ashby",
@@ -84,7 +87,8 @@
 "first_seen": 1796385153
 },
 "coda": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "cohere": {
 "first_seen": 1796385153
@@ -93,7 +97,8 @@
 "first_seen": 1796385153
 },
 "confluent": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "contentful": {
 "ats": "greenhouse",
@@ -107,7 +112,8 @@
 "first_seen": 1796385153
 },
 "cursor": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "databricks": {
 "first_seen": 1796385153
@@ -120,7 +126,8 @@
 "first_seen": 1796385153
 },
 "dbtlabsinc": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "deepl": {
 "ats": "ashby",
@@ -141,7 +148,8 @@
 "first_seen": 1796385153
 },
 "doist": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "dropbox": {
 "ats": "greenhouse",
@@ -151,7 +159,8 @@
 "first_seen": 1796385153
 },
 "ecosia": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "elastic": {
 "first_seen": 1796385153
@@ -167,7 +176,8 @@
 "first_seen": 1796385153
 },
 "etsy": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "figma": {
 "first_seen": 1796385153
@@ -186,7 +196,8 @@
 "first_seen": 1796385153
 },
 "gong": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "grafanalabs": {
 "ats": "greenhouse",
@@ -203,13 +214,16 @@
 "first_seen": 1796385153
 },
 "hasura": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "hotjar": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "hubspot": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "huggingface": {
 "first_seen": 1796385153
@@ -218,7 +232,8 @@
 "first_seen": 1796385153
 },
 "innovaccer": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "instacart": {
 "first_seen": 1796385153
@@ -251,7 +266,8 @@
 "first_seen": 1796385153
 },
 "loom": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "lovable": {
 "ats": "greenhouse",
@@ -278,7 +294,8 @@
 "first_seen": 1796385153
 },
 "mistral": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "mixpanel": {
 "first_seen": 1796385153
@@ -288,7 +305,8 @@
 "first_seen": 1796385153
 },
 "moengage": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "mongodb": {
 "first_seen": 1796385153
@@ -342,13 +360,15 @@
 "first_seen": 1796385153
 },
 "plivo": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "posthog": {
 "first_seen": 1796385153
 },
 "postman": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "reddit": {
 "ats": "greenhouse",
@@ -359,16 +379,19 @@
 "first_seen": 1796385153
 },
 "retool": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "roblox": {
 "first_seen": 1796385153
 },
 "rocketlane": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "runwayml": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "salesloft": {
 "first_seen": 1796385153
@@ -384,7 +407,8 @@
 "first_seen": 1796385153
 },
 "sennder": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "sentry": {
 "first_seen": 1796385153
@@ -404,13 +428,15 @@
 "first_seen": 1796385153
 },
 "sourcegraph": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "spotify": {
 "first_seen": 1796385153
 },
 "sprinklr": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "squarespace": {
 "ats": "greenhouse",
@@ -451,7 +477,8 @@
 "first_seen": 1796385153
 },
 "uniphore": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "vanta": {
 "ats": "ashby",
@@ -471,7 +498,8 @@
 "first_seen": 1796385153
 },
 "whatfix": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "wizinc": {
 "ats": "greenhouse",
@@ -481,13 +509,15 @@
 "first_seen": 1796385153
 },
 "yellowai": {
-"misses": 2
+"misses": 3,
+"parked": true
 },
 "zapier": {
 "first_seen": 1796385153
 },
 "zluri": {
-"misses": 2
+"misses": 3,
+"parked": true
 }
 },
 "heartbeat": "2026-12-04",
