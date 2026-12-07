@@ -15,7 +15,7 @@ import html, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from scan import ENDPOINTS, SKIP_COMPANY, canon_id, get, loc_kind, parse, title_ok
+from scan import ENDPOINTS, SKIP_COMPANY, get, job_id, loc_kind, parse, title_ok
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAG = re.compile(r"<[^>]+>")
@@ -132,6 +132,9 @@ def main(dry):
     if st.get("paused") or os.path.exists(os.path.join(HERE, "PAUSE")):
         print("paused"); return
     st.setdefault("seen", {}); st.setdefault("boards", {})
+    migrating = st.get("key") != "posting"
+    if migrating:  # ids used to be company+title, which hid new openings that reuse a title; re-learn by posting link
+        st["seen"] = {}
     seen_before = len(st["seen"]); boards_before = json.dumps(st["boards"], sort_keys=True)
     cos = [c for c in json.load(open(os.path.join(HERE, "companies.json")))
            if not SKIP_COMPANY.search(c["name"]) and not st["boards"].get(c["name"], {}).get("parked")]
@@ -176,7 +179,7 @@ def main(dry):
                 kind = loc_kind(j["location"])
                 if not title_ok(j["title"]) or not kind:
                     continue
-                cid = canon_id(c["name"], j["title"])
+                cid = job_id(c["name"], j)
                 if cid in st["seen"] or cid in run_ids:
                     continue
                 run_ids.add(cid)
@@ -186,11 +189,13 @@ def main(dry):
     alerts = []
     for c, ats, j, kind, cid, by_url in found:
         st["seen"][cid] = now
-        if not st["boards"].get(c["name"], {}).get("first_seen") and (j["posted"] or "0") < fresh_cut:
+        if (migrating or not st["boards"].get(c["name"], {}).get("first_seen")) and (j["posted"] or "0") < fresh_cut:
             continue  # first scan of a board (or of the wider filters): only alert on postings from the last 2 days
         sc, notes = score(j, jd_text(ats, c["name"], j, by_url), kind)
         if sc >= ALERT_MIN:
             alerts.append((sc, c["name"], j, notes))
+    if ok_boards:
+        st["key"] = "posting"
     for name in ok_boards:
         st["boards"].setdefault(name, {}).setdefault("first_seen", int(now))
     alerts.sort(key=lambda a: -a[0])

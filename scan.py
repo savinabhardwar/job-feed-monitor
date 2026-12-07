@@ -15,6 +15,12 @@ def canon_id(company, role):
     return hashlib.sha1(f"{norm(company)}|{norm(role)}".encode()).hexdigest()[:16]
 
 
+def job_id(company, job):
+    """One id per posting (its link), so a new opening that reuses an old title still counts as new."""
+    key = re.sub(r"[?&](utm_[^&]*|source=[^&]*)", "", job.get("url") or "") or f"{company}|{job.get('title')}"
+    return hashlib.sha1(f"{norm(company)}|{key}".encode()).hexdigest()[:16]
+
+
 UA = {"User-Agent": "Mozilla/5.0 (job-feed-monitor; personal use)"}
 ENDPOINTS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{s}/jobs",

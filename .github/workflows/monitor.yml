@@ -14,7 +14,7 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 58
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,4 +43,9 @@ jobs:
           if [ -f PAUSE ] || python -c "import json,sys; sys.exit(0 if json.load(open('state.json')).get('paused') else 1)"; then
             echo "paused, not starting the next run"; exit 0
           fi
-          gh workflow run monitor.yml --ref "${GITHUB_REF_NAME}"
+          # GitHub's API sometimes answers 5xx; retry for about 6 minutes before giving up
+          for wait in 15 30 60 120 180 0; do
+            gh workflow run monitor.yml --ref "${GITHUB_REF_NAME}" && exit 0
+            echo "dispatch failed, retrying in ${wait}s"; sleep "$wait"
+          done
+          exit 1
